@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer";
 import { ChromeGate } from "@/components/chrome-gate";
 import { ScrollToTop } from "@/components/scroll-to-top";
 
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 const GTM_ID = "GTM-5MSTG2NN";
 
 const geistSans = Geist({
@@ -201,6 +202,7 @@ export default function RootLayout({
         <ChromeGate>
           <Footer />
         </ChromeGate>
+        <VercelAnalytics />
       </body>
     </html>
   );
