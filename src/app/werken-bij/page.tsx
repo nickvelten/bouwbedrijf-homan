@@ -46,6 +46,14 @@ const vacatures: {
   summary: string;
 }[] = [
   {
+    title: "Projectleider / werkvoorbereider",
+    href: "/werken-bij/projectleider-werkvoorbereider",
+    type: "Fulltime",
+    period: "Doorlopend",
+    summary:
+      "Begeleid hoogwaardige nieuwbouwprojecten in Twente vanaf de tekentafel tot aan de sleuteloverdracht. Werktekeningen, inkoop, contact met opdrachtgevers en aansturing van onderaannemers.",
+  },
+  {
     title: "Metselaar",
     href: "/werken-bij/metselaar",
     type: "Fulltime",
