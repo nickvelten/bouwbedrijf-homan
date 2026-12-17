@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ChoiceCards, type ChoiceId } from "@/components/choice-helper";
+import { trackLead } from "@/lib/tracking";
 
 // Prefill-tekst voor het onderwerpveld per keuze. Het veld blijft vrij
 // bewerkbaar; dit is alleen een startwaarde.
@@ -80,6 +81,12 @@ export function ContactForm() {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || "Versturen mislukt. Probeer het later opnieuw.");
       }
+      trackLead({
+        form_id: "contact",
+        form_context: "contact",
+        lead_type: selected ?? "vrij-onderwerp",
+        lead_source: String(new FormData(form).get("bron") ?? "") || undefined,
+      });
       setStatus("success");
       form.reset();
       setSelected(null);
@@ -215,6 +222,27 @@ export function ContactForm() {
               setSelected(null);
             }}
           />
+        </div>
+        <div>
+          <Label htmlFor="bron">Hoe ken je Homan?</Label>
+          <select
+            id="bron"
+            name="bron"
+            defaultValue=""
+            className="mt-2 h-14 w-full appearance-none rounded-full border border-foreground/15 bg-background bg-[length:16px] bg-[right_1.25rem_center] bg-no-repeat px-5 pr-12 text-base outline-none focus-visible:border-foreground/30 focus-visible:ring-3 focus-visible:ring-foreground/10"
+            style={{
+              backgroundImage:
+                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318272d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+            }}
+          >
+            <option value="">Maak een keuze (optioneel)</option>
+            <option value="google">Via Google</option>
+            <option value="social-media">Via social media</option>
+            <option value="via-via">Via familie, vrienden of buren</option>
+            <option value="eerdere-klant">Eerder met Homan gebouwd</option>
+            <option value="project-gezien">Bouwbord of project gezien</option>
+            <option value="anders">Anders</option>
+          </select>
         </div>
         <div>
           <Label htmlFor="bericht">

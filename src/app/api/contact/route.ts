@@ -80,21 +80,36 @@ export async function POST(request: Request) {
   const telefoon = clean(payload.telefoon);
   const onderwerp = clean(payload.onderwerp);
   const bericht = clean(payload.bericht);
+  // Kort aanvraagformulier op landingspagina's: bericht is optioneel en
+  // telefoon of e-mail volstaat.
+  const isAanvraag = clean(payload.formulier) === "aanvraag";
+  const pagina = clean(payload.pagina).slice(0, 80);
+  const wens = clean(payload.wens);
+  const projecttype = clean(payload.projecttype);
+  const bouwgrond = clean(payload.bouwgrond);
+  const bron = clean(payload.bron);
 
-  if (!naam || !email || !bericht) {
+  if (isAanvraag) {
+    if (!naam || (!email && !telefoon)) {
+      return Response.json(
+        { error: "Vul je naam en je e-mailadres of telefoonnummer in." },
+        { status: 422 },
+      );
+    }
+  } else if (!naam || !email || !bericht) {
     return Response.json(
       { error: "Vul je naam, e-mailadres en bericht in." },
       { status: 422 },
     );
   }
-  if (!EMAIL_RE.test(email)) {
+  if (email && !EMAIL_RE.test(email)) {
     return Response.json(
       { error: "Vul een geldig e-mailadres in." },
       { status: 422 },
     );
   }
 
-  if (isSpam(payload, bericht)) {
+  if (isSpam(payload, isAanvraag ? `${naam} ${bericht}` : bericht)) {
     return Response.json({ ok: true });
   }
 
@@ -116,25 +131,67 @@ export async function POST(request: Request) {
     );
   }
 
-  const subject = onderwerp
-    ? `Contactformulier: ${onderwerp}`
-    : `Nieuw bericht via de website — ${naam}`;
+  const label = (map: Record<string, string>, value: string) =>
+    map[value] ?? (value || "-");
+  const WENS: Record<string, string> = {
+    gesprek: "Kennismakingsgesprek",
+    bouwkostengesprek: "Bouwkostengesprek",
+  };
+  const PROJECTTYPE: Record<string, string> = {
+    nieuwbouw: "Nieuwbouw",
+    verbouw: "Verbouw",
+  };
+  const BOUWGROND: Record<string, string> = {
+    ja: "Ja",
+    "in-optie": "In optie",
+    nee: "Nee, nog niet",
+  };
+  const BRON: Record<string, string> = {
+    google: "Via Google",
+    "social-media": "Via social media",
+    "via-via": "Via familie, vrienden of buren",
+    "eerdere-klant": "Eerder met Homan gebouwd",
+    "project-gezien": "Bouwbord of project gezien",
+    anders: "Anders",
+  };
 
-  const text = [
-    `Naam: ${naam}`,
-    `E-mail: ${email}`,
-    `Telefoon: ${telefoon || "-"}`,
-    `Onderwerp: ${onderwerp || "-"}`,
-    "",
-    bericht,
-  ].join("\n");
+  const subject = isAanvraag
+    ? `Aanvraag ${label(WENS, wens).toLowerCase()} (${label(PROJECTTYPE, projecttype).toLowerCase()}${pagina ? `, ${pagina}` : ""}): ${naam}`
+    : onderwerp
+      ? `Contactformulier: ${onderwerp}`
+      : `Nieuw bericht via de website: ${naam}`;
+
+  const text = isAanvraag
+    ? [
+        `Aanvraag via de pagina: ${pagina || "-"}`,
+        "",
+        `Wens: ${label(WENS, wens)}`,
+        `Nieuwbouw of verbouw: ${label(PROJECTTYPE, projecttype)}`,
+        `Bouwgrond: ${label(BOUWGROND, bouwgrond)}`,
+        `Hoe ken je Homan: ${label(BRON, bron)}`,
+        "",
+        `Naam: ${naam}`,
+        `E-mail: ${email || "-"}`,
+        `Telefoon: ${telefoon || "-"}`,
+        "",
+        bericht || "(geen toelichting)",
+      ].join("\n")
+    : [
+        `Naam: ${naam}`,
+        `E-mail: ${email}`,
+        `Telefoon: ${telefoon || "-"}`,
+        `Onderwerp: ${onderwerp || "-"}`,
+        `Hoe ken je Homan: ${label(BRON, bron)}`,
+        "",
+        bericht,
+      ].join("\n");
 
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: [TO_EMAIL],
-      replyTo: email,
+      ...(email ? { replyTo: email } : {}),
       subject,
       text,
     });

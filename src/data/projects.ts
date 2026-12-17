@@ -6,6 +6,17 @@ export type Project = {
   architect?: string;
   locatie?: string;
   photos: string[]; // paths like "/images/projecten/<slug>/01.jpg"
+  /**
+   * Kort projectverhaal (optioneel). Vul alleen met informatie die de
+   * opdrachtgever of Homan heeft bevestigd.
+   */
+  verhaal?: {
+    wens: string;
+    uitdaging?: string;
+    oplossing: string;
+    bouwtijd?: string;
+    quote?: { text: string; author: string };
+  };
 };
 
 export const projects: Project[] = [

@@ -6,6 +6,7 @@ import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import { places, getPlace, projectsInPlace, placeIntro } from "@/data/places";
 import { BrandMark } from "@/components/brand-mark";
 import { HeroBeeldmerk } from "@/components/hero-beeldmerk";
+import { TrustPoints } from "@/components/trust-points";
 
 type Params = Promise<{ plaats: string }>;
 
@@ -22,7 +23,9 @@ export async function generateMetadata({
   const place = getPlace(plaats);
   if (!place) return { title: "Plaats niet gevonden" };
 
-  const title = `Aannemer in ${place.name} — Bouwbedrijf Homan`;
+  const title = place.body
+    ? `Aannemer in ${place.name}: nieuwbouw en woningbouw`
+    : `Aannemer in ${place.name}`;
   const description = `Bouwbedrijf Homan is je aannemer in ${place.name}: woningbouw, utiliteitsbouw, verbouw, renovatie en onderhoud. ${placeIntro(place)}`;
 
   return {
@@ -41,6 +44,10 @@ export default async function PlacePage({ params }: { params: Params }) {
   if (!place) notFound();
 
   const placeProjects = projectsInPlace(place.name);
+  const nearbyProjects = (place.nearby ?? [])
+    .flatMap((name) => projectsInPlace(name))
+    .filter((p) => !placeProjects.includes(p))
+    .slice(0, 6);
 
   return (
     <div className="bg-background text-foreground">
@@ -70,7 +77,7 @@ export default async function PlacePage({ params }: { params: Params }) {
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
-              href="/contact"
+              href="/contact?onderwerp=nieuwbouw"
               className="group inline-flex h-[60px] items-center gap-2 rounded-full bg-foreground pl-6 pr-2 text-base font-medium text-background transition-transform hover:-translate-y-0.5"
             >
               <span>Project in {place.name} starten</span>
@@ -87,6 +94,27 @@ export default async function PlacePage({ params }: { params: Params }) {
           </div>
         </div>
       </section>
+
+      {/* EIGEN INHOUD */}
+      {place.body && (
+        <section className="px-3 pt-16 sm:px-6 sm:pt-24">
+          <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-8">
+            <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+              {place.body.map((block) => (
+                <div key={block.title}>
+                  <h2 className="font-display text-3xl leading-tight tracking-tight sm:text-4xl">
+                    {block.title}
+                  </h2>
+                  <p className="mt-5 text-lg leading-relaxed text-foreground/70">
+                    {block.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <TrustPoints className="mt-14" />
+          </div>
+        </section>
+      )}
 
       {/* PROJECTS IN PLACE */}
       <section className="px-3 pt-16 sm:px-6 sm:pt-24">
@@ -154,6 +182,49 @@ export default async function PlacePage({ params }: { params: Params }) {
           )}
         </div>
       </section>
+
+      {/* PROJECTEN IN DE BUURT */}
+      {nearbyProjects.length > 0 && (
+        <section className="px-3 pt-20 sm:px-6 sm:pt-28">
+          <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-8">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/50 inline-flex items-center gap-2">
+              <BrandMark className="h-2.5 w-3 text-[var(--accent)]" />
+              In de buurt
+            </p>
+            <h2 className="font-display mt-3 text-4xl leading-tight tracking-tight sm:text-5xl">
+              Ook gebouwd in de omgeving
+            </h2>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {nearbyProjects.map((p) => (
+                <Link
+                  key={p.slug}
+                  href={`/projecten/${p.slug}`}
+                  className="group relative block overflow-hidden rounded-[24px] bg-muted"
+                >
+                  <div className="relative aspect-[16/10]">
+                    {p.photos[0] && (
+                      <Image
+                        src={p.photos[0]}
+                        alt={p.title}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        quality={70}
+                      />
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0" />
+                    <div className="absolute inset-x-5 bottom-5">
+                      <p className="text-lg font-semibold tracking-tight text-white">
+                        {p.title}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* OTHER PLACES */}
       <section className="px-3 pt-20 sm:px-6 sm:pt-28">

@@ -51,8 +51,10 @@ const sections = [
         </p>
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <strong>Contactformulier:</strong> je naam, e-mailadres, je bericht
-            en — als je die invult — je telefoonnummer en onderwerp.
+            <strong>Contact- en aanvraagformulieren:</strong> je naam, je
+            e-mailadres en/of telefoonnummer, je bericht en de antwoorden die
+            je geeft over je plannen (zoals nieuwbouw of verbouw, bouwgrond en
+            hoe je ons kent).
           </li>
           <li>
             <strong>Sollicitaties:</strong> de gegevens die je meestuurt als je

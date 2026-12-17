@@ -10,6 +10,10 @@ import {
 } from "@/data/woningtypes";
 import { BrandMark } from "@/components/brand-mark";
 import { HeroBeeldmerk } from "@/components/hero-beeldmerk";
+import { TrustPoints } from "@/components/trust-points";
+import { ReviewCards } from "@/components/review-cards";
+import { WerkwijzeSteps } from "@/components/werkwijze-steps";
+import { LeadSection } from "@/components/lead-section";
 
 type Params = Promise<{ type: string }>;
 
@@ -69,11 +73,32 @@ export default async function WoningtypePage({ params }: { params: Params }) {
     })),
   };
 
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `${woningtype.name} bouwen`,
+    serviceType: "Woningbouw",
+    description: woningtype.intro,
+    url: `${BASE}/woningbouw/${woningtype.slug}`,
+    image: `${BASE}${woningtype.image}`,
+    provider: {
+      "@type": "GeneralContractor",
+      name: "Bouwbedrijf Homan B.V.",
+      url: BASE,
+      telephone: "+31547381035",
+    },
+    areaServed: { "@type": "AdministrativeArea", name: "Twente" },
+  };
+
   return (
     <div className="bg-background text-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd) }}
       />
       <script
         type="application/ld+json"
@@ -106,22 +131,29 @@ export default async function WoningtypePage({ params }: { params: Params }) {
             {woningtype.intro}
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link
-              href="/contact?onderwerp=nieuwbouw"
+            <a
+              href="#aanvraag"
               className="group inline-flex h-[60px] items-center gap-2 rounded-full bg-foreground pl-6 pr-2 text-base font-medium text-background transition-transform hover:-translate-y-0.5"
             >
-              <span>Vrijblijvende offerte</span>
+              <span>Plan een vrijblijvend gesprek</span>
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent)] text-white">
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
-            </Link>
-            <a
-              href="tel:0547381035"
+            </a>
+            <Link
+              href="/bouwkosten"
               className="inline-flex h-[60px] items-center gap-2 rounded-full border border-foreground/20 px-7 text-base font-medium text-foreground transition-colors hover:bg-foreground/5"
             >
-              Of bel 0547 38 10 35
-            </a>
+              Wat kost een {woningtype.name.toLowerCase()}?
+            </Link>
           </div>
+          <p className="mt-5 text-foreground/60">
+            Of bel direct:{" "}
+            <a href="tel:0547381035" className="font-medium text-foreground underline underline-offset-4">
+              0547 38 10 35
+            </a>
+          </p>
+          <TrustPoints className="mt-12" />
         </div>
       </section>
 
@@ -180,6 +212,31 @@ export default async function WoningtypePage({ params }: { params: Params }) {
         </div>
       </section>
 
+      {/* WERKWIJZE */}
+      <section className="px-3 pt-24 sm:px-6 sm:pt-32">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/50 inline-flex items-center gap-2">
+                <BrandMark className="h-2.5 w-3 text-[var(--accent)]" />
+                Zo werken we
+              </p>
+              <h2 className="font-display mt-3 max-w-2xl text-4xl leading-tight tracking-tight sm:text-5xl">
+                Van gesprek tot sleutel
+              </h2>
+            </div>
+            <Link
+              href="/werkwijze"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-foreground/15 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-foreground/5"
+            >
+              Bekijk het stappenplan
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <WerkwijzeSteps className="mt-10" />
+        </div>
+      </section>
+
       {/* RELATED PROJECTS */}
       {related.length > 0 && (
         <section className="px-3 pt-24 sm:px-6 sm:pt-32">
@@ -234,6 +291,20 @@ export default async function WoningtypePage({ params }: { params: Params }) {
         </section>
       )}
 
+      {/* REVIEWS */}
+      <section className="px-3 pt-24 sm:px-6 sm:pt-32">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-8">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/50 inline-flex items-center gap-2">
+            <BrandMark className="h-2.5 w-3 text-[var(--accent)]" />
+            Ervaringen
+          </p>
+          <h2 className="font-display mt-3 max-w-2xl text-4xl leading-tight tracking-tight sm:text-5xl">
+            Wat opdrachtgevers zeggen
+          </h2>
+          <ReviewCards className="mt-10" />
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="px-3 pt-24 sm:px-6 sm:pt-32">
         <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-8">
@@ -259,6 +330,12 @@ export default async function WoningtypePage({ params }: { params: Params }) {
               </div>
             ))}
           </div>
+          <p className="mt-6 text-foreground/70">
+            Meer weten over de kosten?{" "}
+            <Link href="/bouwkosten" className="font-medium text-foreground underline underline-offset-4">
+              Lees wat een woning bouwen kost
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -291,38 +368,13 @@ export default async function WoningtypePage({ params }: { params: Params }) {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-3 py-24 sm:px-6 sm:py-32">
-        <div className="mx-auto max-w-[1440px]">
-          <div className="relative overflow-hidden rounded-[32px] bg-foreground px-8 py-20 text-center text-white sm:rounded-[40px] sm:px-16 sm:py-28">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/50">
-              Plan een gesprek
-            </p>
-            <h2 className="font-display mx-auto mt-6 max-w-3xl text-4xl leading-[1.02] tracking-tight sm:text-6xl">
-              Een {woningtype.name.toLowerCase()}
-              <br />
-              <span className="text-[var(--accent)]">laten bouwen?</span>
-            </h2>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/contact?onderwerp=nieuwbouw"
-                className="group inline-flex h-[60px] items-center gap-2 rounded-full bg-white pl-6 pr-2 text-base font-medium text-foreground transition-transform hover:-translate-y-0.5"
-              >
-                <span>Plan een gesprek</span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent)] text-white">
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </Link>
-              <a
-                href="tel:0547381035"
-                className="inline-flex h-[60px] items-center gap-2 rounded-full border border-white/20 px-7 text-base font-medium text-white transition-colors hover:bg-white/5"
-              >
-                Of bel 0547 38 10 35
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* AANVRAAG */}
+      <LeadSection
+        context={woningtype.name}
+        title={`Een ${woningtype.name.toLowerCase()}`}
+        accent="laten bouwen?"
+        intro={`Vertel kort over je plannen. We nemen persoonlijk contact op voor een kennismaking of een bouwkostengesprek over jouw ${woningtype.name.toLowerCase()}.`}
+      />
     </div>
   );
 }
