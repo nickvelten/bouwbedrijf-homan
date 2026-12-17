@@ -14,6 +14,7 @@ import { TrustPoints } from "@/components/trust-points";
 import { ReviewCards } from "@/components/review-cards";
 import { WerkwijzeSteps } from "@/components/werkwijze-steps";
 import { LeadSection } from "@/components/lead-section";
+import { MobileCtaBar } from "@/components/mobile-cta-bar";
 
 type Params = Promise<{ type: string }>;
 
@@ -375,6 +376,7 @@ export default async function WoningtypePage({ params }: { params: Params }) {
         accent="laten bouwen?"
         intro={`Vertel kort over je plannen. We nemen persoonlijk contact op voor een kennismaking of een bouwkostengesprek over jouw ${woningtype.name.toLowerCase()}.`}
       />
+      <MobileCtaBar label="Plan een gesprek" />
     </div>
   );
 }

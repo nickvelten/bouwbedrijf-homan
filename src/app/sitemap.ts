@@ -23,46 +23,42 @@ const STATIC_ROUTES = [
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // Geen lastModified voor pagina's zonder echte wijzigingsdatum: een
+  // datum die bij elke build "nu" is, leert Google die waarde te negeren.
 
   const staticEntries = STATIC_ROUTES.map((path) => ({
     url: `${BASE}${path}`,
-    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : path === "/bouwkosten" || path === "/werkwijze" ? 0.8 : 0.7,
   }));
 
   const serviceEntries = services.map((s) => ({
     url: `${BASE}/diensten/${s.id}`,
-    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
 
   const woningtypeEntries = woningtypes.map((t) => ({
     url: `${BASE}/woningbouw/${t.slug}`,
-    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
 
   const placeEntries = places.map((p) => ({
     url: `${BASE}/werkgebied/${p.slug}`,
-    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
   const projectEntries = projects.map((p) => ({
     url: `${BASE}/projecten/${p.slug}`,
-    lastModified: now,
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
 
   const articleEntries = articles.map((a) => ({
     url: `${BASE}/actueel/${a.slug}`,
-    lastModified: a.date ? new Date(a.date) : now,
+    ...(a.date ? { lastModified: new Date(a.date) } : {}),
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));

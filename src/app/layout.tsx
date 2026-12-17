@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Fraunces, Instrument_Serif, JetBrains_Mono, Archivo_Black, Archivo } from "next/font/google";
+import { Geist, Geist_Mono, Archivo_Black, Archivo } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ChromeGate } from "@/components/chrome-gate";
 import { ScrollToTop } from "@/components/scroll-to-top";
+import { ContactClickTracker } from "@/components/contact-click-tracker";
 
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 const GTM_ID = "GTM-5MSTG2NN";
@@ -15,23 +16,9 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  display: "swap",
-  axes: ["opsz", "SOFT"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+// Monospace voor de labels (globals.css verwacht "Geist Mono").
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -102,7 +89,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="nl" className={`${geistSans.variable} ${fraunces.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable} ${archivoBlack.variable} ${archivo.variable} h-full antialiased`}>
+    <html lang="nl" className={`${geistSans.variable} ${geistMono.variable} ${archivoBlack.variable} ${archivo.variable} h-full antialiased`}>
       <head>
         <script
           type="application/ld+json"
@@ -202,6 +189,7 @@ export default function RootLayout({
         <ChromeGate>
           <Footer />
         </ChromeGate>
+        <ContactClickTracker />
         <VercelAnalytics />
       </body>
     </html>

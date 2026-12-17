@@ -5,6 +5,7 @@ import { BrandMark } from "@/components/brand-mark";
 import { HeroBeeldmerk } from "@/components/hero-beeldmerk";
 import { TrustPoints } from "@/components/trust-points";
 import { LeadSection } from "@/components/lead-section";
+import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { woningtypes } from "@/data/woningtypes";
 
 const BASE = "https://www.bouwbedrijfhoman.nl";
@@ -314,6 +315,7 @@ export default function BouwkostenPage() {
         intro="In een vrijblijvend bouwkostengesprek nemen we je wensen, kavel en budget door. Je krijgt een eerlijk beeld van wat jouw woning ongeveer gaat kosten."
         defaultWens="bouwkostengesprek"
       />
+      <MobileCtaBar label="Plan een bouwkostengesprek" />
     </div>
   );
 }
