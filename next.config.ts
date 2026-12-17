@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { articles } from "./src/data/articles";
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -12,6 +13,14 @@ const nextConfig: NextConfig = {
         destination: "/diensten/woningbouw",
         permanent: true,
       },
+      // Nieuwsberichten stonden op de oude WordPress-site direct onder de
+      // root (bijv. /bouwbedrijf-homan-bestaat-40-jaar/). Behoud die links
+      // en hun vindbaarheid door ze door te sturen naar /actueel/.
+      ...articles.map((a) => ({
+        source: `/${a.slug}`,
+        destination: `/actueel/${a.slug}`,
+        permanent: true,
+      })),
     ];
   },
   images: {

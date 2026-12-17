@@ -10,6 +10,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 const navigation = [
   { name: "Diensten", href: "/diensten" },
   { name: "Projecten", href: "/projecten" },
+  { name: "Werkwijze", href: "/werkwijze" },
   { name: "Actueel", href: "/actueel" },
   { name: "Over ons", href: "/over-ons" },
   { name: "Werken bij", href: "/werken-bij" },

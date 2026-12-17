@@ -5,6 +5,7 @@ import { testimonials } from "@/data/testimonials";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import { places } from "@/data/places";
+import { woningtypes } from "@/data/woningtypes";
 import { RecentWorkSlider } from "@/components/recent-work-slider";
 import { TestimonialsSlider } from "@/components/testimonials-slider";
 import { BrandMark } from "@/components/brand-mark";
@@ -291,6 +292,74 @@ export default function HomePage() {
                   >
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WONINGTYPES — directe ingang voor nieuwbouw */}
+      <section className="px-3 pt-24 sm:px-6 sm:pt-32">
+        <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/50 inline-flex items-center gap-2">
+                <BrandMark className="h-2.5 w-3 text-[var(--accent)]" />
+                Nieuwbouw
+              </p>
+              <h2 className="font-display mt-5 text-4xl leading-[1.02] tracking-tight sm:text-5xl">
+                Welke woning wil jij bouwen?
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/bouwkosten"
+                className="inline-flex items-center gap-2 rounded-full border border-foreground/15 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-foreground/5"
+              >
+                Wat kost een woning bouwen?
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/werkwijze"
+                className="inline-flex items-center gap-2 rounded-full border border-foreground/15 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-foreground/5"
+              >
+                Onze werkwijze
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {woningtypes.map((t) => (
+              <Link
+                key={t.slug}
+                href={`/woningbouw/${t.slug}`}
+                className="group relative block overflow-hidden rounded-[24px] bg-muted"
+              >
+                <div className="relative aspect-[4/5]">
+                  <Image
+                    src={t.image}
+                    alt={t.imageAlt}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    quality={70}
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0" />
+                  <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
+                    <div>
+                      <p className="text-xl font-semibold tracking-tight text-white">
+                        {t.name} laten bouwen
+                      </p>
+                      <p className="mt-1 text-sm text-white/75">{t.subtitle}</p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
                 </div>
               </Link>
             ))}

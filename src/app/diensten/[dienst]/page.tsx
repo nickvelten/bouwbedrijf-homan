@@ -177,6 +177,22 @@ export default async function ServicePage({ params }: { params: Params }) {
                 </Link>
               ))}
             </div>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <Link
+                href="/bouwkosten"
+                className="inline-flex items-center gap-2 rounded-full border border-foreground/15 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-foreground/5"
+              >
+                Wat kost een woning bouwen?
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/werkwijze"
+                className="inline-flex items-center gap-2 rounded-full border border-foreground/15 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-foreground/5"
+              >
+                Van gesprek tot sleutel: onze werkwijze
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
       )}

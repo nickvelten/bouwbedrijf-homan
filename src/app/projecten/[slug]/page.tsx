@@ -3,11 +3,25 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
-import { projects } from "@/data/projects";
+import { projects, type Project } from "@/data/projects";
+import { woningtypes } from "@/data/woningtypes";
 import { ProjectGallery } from "@/components/project-gallery";
 import { BrandMark } from "@/components/brand-mark";
 
 type Params = Promise<{ slug: string }>;
+
+/**
+ * Veel projecten delen dezelfde titel ("Woning in Enter"). Voor de
+ * paginatitel voegen we dan de architect toe, zodat zoekmachines de
+ * pagina's beter uit elkaar houden.
+ */
+function seoTitle(project: Project): string {
+  const duplicates = projects.filter((p) => p.title === project.title).length;
+  if (duplicates > 1 && project.architect) {
+    return `${project.title}, ontwerp ${project.architect}`;
+  }
+  return project.title;
+}
 
 export async function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -23,17 +37,19 @@ export async function generateMetadata({
   if (!project) return { title: "Project niet gevonden" };
 
   const description = `${project.title}, gerealiseerd door Bouwbedrijf Homan${
-    project.opdrachtgever ? ` in opdracht van ${project.opdrachtgever}` : ""
-  }${project.architect ? `, ontworpen door ${project.architect}` : ""}.`;
+    project.opdrachtgever ? ` in opdracht van ${project.opdrachtgever.toLowerCase() === "particulier" ? "een particulier" : project.opdrachtgever}` : ""
+  }${project.architect ? `, ontworpen door ${project.architect}` : ""}. Bekijk ${project.photos.length} foto's van dit project.`;
+
+  const title = seoTitle(project);
 
   return {
-    title: project.title,
+    title,
     description,
     alternates: {
       canonical: `https://www.bouwbedrijfhoman.nl/projecten/${project.slug}`,
     },
     openGraph: {
-      title: project.title,
+      title,
       description,
       images: project.photos[0] ? [project.photos[0]] : undefined,
     },
@@ -55,6 +71,8 @@ export default async function ProjectDetailPage({
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
+
+  const woningtype = woningtypes.find((t) => t.titlePattern.test(project.title));
 
   const sameCategory = projects
     .filter((p) => p.category === project.category && p.slug !== project.slug)
@@ -203,6 +221,14 @@ export default async function ProjectDetailPage({
               >
                 Of bel 0547 38 10 35
               </a>
+              {woningtype && (
+                <Link
+                  href={`/woningbouw/${woningtype.slug}`}
+                  className="inline-flex h-[60px] items-center gap-2 rounded-full border border-white/20 px-7 text-base font-medium text-white transition-colors hover:bg-white/5"
+                >
+                  Meer over een {woningtype.name.toLowerCase()} bouwen
+                </Link>
+              )}
             </div>
           </div>
         </div>
