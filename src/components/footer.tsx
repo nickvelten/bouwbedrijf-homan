@@ -6,6 +6,8 @@ const nav = [
   { name: "Home", href: "/" },
   { name: "Diensten", href: "/diensten" },
   { name: "Projecten", href: "/projecten" },
+  { name: "Werkwijze", href: "/werkwijze" },
+  { name: "Bouwkosten", href: "/bouwkosten" },
   { name: "Werkgebied", href: "/werkgebied" },
   { name: "Actueel", href: "/actueel" },
   { name: "Over ons", href: "/over-ons" },

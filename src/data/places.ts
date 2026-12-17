@@ -7,6 +7,10 @@ export type Place = {
   intro?: string;
   /** Featured places are shown as chips on the homepage werkgebied section. */
   featured?: boolean;
+  /** Eigen inhoud voor plaatsen waar we actief adverteren. */
+  body?: { title: string; text: string }[];
+  /** Kernen in de buurt waarvan we projecten tonen als lokaal bewijs. */
+  nearby?: string[];
 };
 
 // Featured werkgebied — also rendered as chips on the homepage. Order matters there.
@@ -24,6 +28,17 @@ const featured: Place[] = [
     featured: true,
     intro:
       "Wierden ligt op nog geen tien minuten van ons kantoor in Enter. Korte lijnen, vakmensen uit de buurt en snel ter plekke bij vragen.",
+    body: [
+      {
+        title: "Bouwen in de gemeente Wierden",
+        text: "Enter, onze thuisbasis, hoort bij de gemeente Wierden. We kennen het omgevingsplan, de welstandsregels en de mensen bij de gemeente dus goed. Dat scheelt tijd en verrassingen, of je nu bouwt in Wierden zelf, in Enter of in het buitengebied rond Hoge Hexel, Notter of Zuna.",
+      },
+      {
+        title: "Van vrijstaande woning tot landhuis",
+        text: "In en rond Wierden bouwen we vrijstaande woningen, landhuizen en schuurwoningen, met eigen timmerlieden en metselaars. Op nieuwbouwlocaties als De Berghorst in Enter bouwden we zowel vrijstaande woningen als twee-onder-een-kapwoningen. Heb je een kavel op het oog? We kijken vrijblijvend mee naar de mogelijkheden.",
+      },
+    ],
+    nearby: ["Enter"],
   },
   {
     slug: "rijssen",
@@ -31,6 +46,17 @@ const featured: Place[] = [
     featured: true,
     intro:
       "In Rijssen realiseren we woningbouw, utiliteit en renovaties met dezelfde zorgvuldige aanpak waar Bouwbedrijf Homan om bekendstaat.",
+    body: [
+      {
+        title: "Bouwen in de gemeente Rijssen-Holten",
+        text: "Rijssen ligt op een paar minuten van ons kantoor in Enter. In de gemeente Rijssen-Holten bouwen we vrijstaande woningen en landhuizen, van de rand van Rijssen tot de bosrijke omgeving van de Holterberg. Korte lijnen en snel ter plekke, ook tijdens de bouw.",
+      },
+      {
+        title: "Ervaring met het buitengebied",
+        text: "Wil je bouwen in het buitengebied rond Rijssen of Holten? Dan bepalen het omgevingsplan en welstand wat er mag, vaak met eisen voor landschappelijke inpassing. We kennen die trajecten en nemen het vergunningswerk je uit handen, van eerste schets tot omgevingsvergunning.",
+      },
+    ],
+    nearby: ["Holten", "Enter"],
   },
   {
     slug: "almelo",
@@ -45,6 +71,17 @@ const featured: Place[] = [
     featured: true,
     intro:
       "Hengelo is een vast onderdeel van ons werkgebied in Twente. We bouwen, verbouwen en onderhouden er woningen en utiliteit.",
+    body: [
+      {
+        title: "Nieuwbouw en verbouw in Hengelo",
+        text: "In Hengelo bouwen we vrijstaande woningen en villa's, en verbouwen we bestaande woningen. Zo plaatsten we in een nieuwbouwvilla een glazen wand die van de kelder tot aan de verdiepingsvloer loopt. Zulk precisiewerk doen we met eigen vakmensen.",
+      },
+      {
+        title: "Stedelijke kavels en het buitengebied",
+        text: "Bouwen in de stad vraagt om goede logistiek en inpassing tussen de buren, bouwen in het buitengebied rond Beckum en Oele om kennis van omgevingsplan en welstand. Beide doen we al jaren. Vanuit Enter zijn we snel in Hengelo, ook voor overleg op de bouwplaats.",
+      },
+    ],
+    nearby: ["Enter"],
   },
   {
     slug: "borne",
@@ -87,6 +124,17 @@ const featured: Place[] = [
     featured: true,
     intro:
       "In Goor realiseerden we onder meer een dubbele woning. Vakmanschap, heldere afspraken en nazorg na oplevering.",
+    body: [
+      {
+        title: "Bouwen in Hof van Twente",
+        text: "Goor hoort bij de gemeente Hof van Twente, waar we veel bouwen. In Markelo bouwden we onder meer landhuizen, villa's en een appartementencomplex, in Diepenheim een vrijstaande woning en in Goor zelf een dubbele woning. We kennen de regels en de gemeente dus goed.",
+      },
+      {
+        title: "Landelijk wonen, vakkundig gebouwd",
+        text: "Rond Goor wonen veel mensen landelijk, op een royale kavel of in het buitengebied. Landhuizen met rieten kap, schuurwoningen en bijgebouwen zoals een koetshuis horen bij ons vaste werk. We nemen de vergunning, het ontwerp en de bouw uit handen.",
+      },
+    ],
+    nearby: ["Markelo", "Diepenheim"],
   },
   {
     slug: "markelo",

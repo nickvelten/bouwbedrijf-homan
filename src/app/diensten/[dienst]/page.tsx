@@ -23,7 +23,7 @@ export async function generateMetadata({
   const service = getService(dienst);
   if (!service) return { title: "Dienst niet gevonden" };
 
-  const title = `${service.title} in Twente — Bouwbedrijf Homan`;
+  const title = `${service.title} in Twente`;
   const description = `${service.title}: ${service.description}`;
 
   return {

@@ -6,7 +6,7 @@ import { BrandMark } from "@/components/brand-mark";
 import { HeroBeeldmerk } from "@/components/hero-beeldmerk";
 
 export const metadata: Metadata = {
-  title: "Werkgebied — Bouwbedrijf Homan in heel Twente",
+  title: "Werkgebied: aannemer in heel Twente",
   description:
     "Bouwbedrijf Homan werkt in heel Twente en omstreken. Bekijk per plaats welke woningen, bedrijfspanden en renovaties we realiseerden.",
   alternates: { canonical: "https://www.bouwbedrijfhoman.nl/werkgebied" },

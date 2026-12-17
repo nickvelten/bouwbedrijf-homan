@@ -10,6 +10,8 @@ const STATIC_ROUTES = [
   "",
   "/diensten",
   "/projecten",
+  "/bouwkosten",
+  "/werkwijze",
   "/werkgebied",
   "/actueel",
   "/over-ons",
@@ -27,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${BASE}${path}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
-    priority: path === "" ? 1 : 0.7,
+    priority: path === "" ? 1 : path === "/bouwkosten" || path === "/werkwijze" ? 0.8 : 0.7,
   }));
 
   const serviceEntries = services.map((s) => ({

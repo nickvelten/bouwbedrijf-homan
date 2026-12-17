@@ -129,6 +129,45 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
+      {/* PROJECTVERHAAL */}
+      {project.verhaal && (
+        <section className="px-3 pt-14 sm:px-6 sm:pt-20">
+          <div className="mx-auto grid max-w-[1440px] gap-10 px-3 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+            <div className="space-y-8 lg:col-span-7">
+              {[
+                { title: "De wens", text: project.verhaal.wens },
+                { title: "De uitdaging", text: project.verhaal.uitdaging },
+                { title: "Onze oplossing", text: project.verhaal.oplossing },
+              ]
+                .filter((b): b is { title: string; text: string } => Boolean(b.text))
+                .map((b) => (
+                  <div key={b.title}>
+                    <h2 className="font-display text-2xl leading-tight tracking-tight sm:text-3xl">
+                      {b.title}
+                    </h2>
+                    <p className="mt-3 text-lg leading-relaxed text-foreground/70">{b.text}</p>
+                  </div>
+                ))}
+              {project.verhaal.bouwtijd && (
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/50">
+                  Bouwtijd: {project.verhaal.bouwtijd}
+                </p>
+              )}
+            </div>
+            {project.verhaal.quote && (
+              <figure className="self-start rounded-[28px] bg-foreground p-8 text-white lg:col-span-5 sm:p-10">
+                <blockquote className="text-lg leading-relaxed text-white/90">
+                  &ldquo;{project.verhaal.quote.text}&rdquo;
+                </blockquote>
+                <figcaption className="mt-6 border-t border-white/10 pt-4 text-sm font-semibold">
+                  {project.verhaal.quote.author}
+                </figcaption>
+              </figure>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* GALLERY */}
       <section className="px-3 pt-14 sm:px-6 sm:pt-20">
         <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-8">
@@ -150,7 +189,7 @@ export default async function ProjectDetailPage({
             </h2>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link
-                href="/contact"
+                href={project.category === "woningbouw" ? "/contact?onderwerp=nieuwbouw" : "/contact"}
                 className="group inline-flex h-[60px] items-center gap-2 rounded-full bg-white pl-6 pr-2 text-base font-medium text-foreground transition-transform hover:-translate-y-0.5"
               >
                 <span>Plan een gesprek</span>
